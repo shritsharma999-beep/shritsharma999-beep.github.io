@@ -1,0 +1,8 @@
+{
+  "name": "Mitti Atelier",
+  "description": "Handcrafted clay jars, glazed stoneware canisters, hand-thrown mugs, and earthy home decor.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
