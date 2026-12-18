@@ -20,7 +20,7 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
       - name: Extract storefront source
-        run: mkdir -p source && unzip -q clay-vibes-site-source-v2.zip -d source
+        run: mkdir -p source && unzip -q clay-vibes-site-source-v3.zip -d source
       - name: Set up Bun
         uses: oven-sh/setup-bun@v2
       - name: Install dependencies
