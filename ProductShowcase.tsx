@@ -94,7 +94,7 @@ export function ProductShowcase({
           <button
             type="button"
             onClick={() => onNavigate({ page: 'home' })}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#F6F3FF] border border-[#C6B8FF] text-xs font-semibold text-[#1D0B3B] hover:border-[#3B1785] hover:text-[#7B5CFA] transition-colors cursor-pointer"
+            className="inline-flex items-center gap-2 px-4 py-2 pravahya-btn-outline text-xs font-medium cursor-pointer"
           >
             <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
             Back to Home
@@ -107,12 +107,12 @@ export function ProductShowcase({
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-7">
             <div>
               {showBreadcrumb ? (
-                <h1 className="font-serif text-3xl sm:text-5xl font-bold text-[#1D0B3B] text-balance">
-                  Handcrafted Vessels &amp; <span className="text-[#9277FF]">Tableware</span>
+                <h1 className="font-serif text-3xl sm:text-5xl font-semibold text-[#083c5c] text-balance">
+                  Handcrafted Vessels &amp; <span className="text-[#e1523c]">Tableware</span>
                 </h1>
               ) : (
-                <h2 className="font-serif text-3xl sm:text-5xl font-bold text-[#1D0B3B] text-balance">
-                  Handcrafted Vessels &amp; <span className="text-[#9277FF]">Tableware</span>
+                <h2 className="font-serif text-3xl sm:text-5xl font-semibold text-[#083c5c] text-balance">
+                  Handcrafted Vessels &amp; <span className="text-[#e1523c]">Tableware</span>
                 </h2>
               )}
             </div>
@@ -122,7 +122,7 @@ export function ProductShowcase({
                 <button
                   type="button"
                   onClick={onClearSearch}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#F6F3FF] border border-[#C6B8FF] text-xs font-semibold text-[#1D0B3B] hover:border-[#3B1785] transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white border border-[#083c5c]/20 text-xs font-medium text-[#083c5c] hover:border-[#e1523c] transition-colors cursor-pointer"
                 >
                   <span>Search: “{searchQuery.trim()}”</span>
                   <X className="w-3.5 h-3.5" />
@@ -133,10 +133,10 @@ export function ProductShowcase({
                 type="button"
                 onClick={onToggleWishlistFilter}
                 aria-pressed={onlyWishlist}
-                className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-medium border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   onlyWishlist
-                    ? 'bg-[#3B1785] text-white border-[#3B1785]'
-                    : 'bg-[#F6F3FF] text-[#1D0B3B] border-[#C6B8FF] hover:border-[#3B1785]'
+                    ? 'bg-[#e1523c] text-[#fcfcfc] border-[#e1523c]'
+                    : 'bg-white text-[#083c5c] border-[#083c5c]/20 hover:border-[#e1523c]'
                 }`}
               >
                 <Heart className={`w-3.5 h-3.5 ${onlyWishlist ? 'fill-current' : ''}`} />
@@ -146,7 +146,7 @@ export function ProductShowcase({
               <div className="relative inline-flex items-center">
                 <ArrowUpDown
                   aria-hidden="true"
-                  className="w-3.5 h-3.5 text-[#3B1785] absolute left-3.5 pointer-events-none"
+                  className="w-3.5 h-3.5 text-[#e1523c] absolute left-3.5 pointer-events-none"
                 />
                 <label htmlFor="product-sort-select" className="sr-only">
                   Sort products
@@ -155,7 +155,7 @@ export function ProductShowcase({
                   id="product-sort-select"
                   value={sortBy}
                   onChange={(e) => onSortChange(e.target.value as SortOption)}
-                  className="pl-9 pr-8 py-2 rounded-full bg-[#F6F3FF] text-xs font-semibold text-[#1D0B3B] border border-[#C6B8FF] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7B5CFA] cursor-pointer"
+                  className="pl-9 pr-8 py-2 rounded-full bg-white text-xs font-medium text-[#083c5c] border border-[#083c5c]/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#e1523c] cursor-pointer"
                 >
                   <option value="featured">Sort: Featured</option>
                   <option value="price-asc">Price: Low to High</option>
@@ -182,10 +182,10 @@ export function ProductShowcase({
               type="button"
               aria-selected={active}
               onClick={() => onCategoryChange(category)}
-              className={`inline-flex items-center justify-center px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap shrink-0 border transition-all duration-200 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7B5CFA] ${
+              className={`inline-flex items-center justify-center px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap shrink-0 border transition-all duration-200 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e1523c] ${
                 active
-                  ? 'bg-[#3B1785] text-white border-[#3B1785] shadow-[0_8px_18px_-6px_rgba(59,23,133,0.45)]'
-                  : 'bg-[#F6F3FF] text-[#1D0B3B] border-[#C6B8FF] hover:border-[#3B1785] hover:bg-[#EFEAFC]'
+                  ? 'bg-[#e1523c] text-[#fcfcfc] border-[#e1523c] shadow-[4px_4px_5px_0px_rgba(16,57,72,0.15)]'
+                  : 'bg-white text-[#083c5c] border-[#083c5c]/18 hover:border-[#e1523c] hover:text-[#e1523c]'
               }`}
             >
               {category}
@@ -196,11 +196,11 @@ export function ProductShowcase({
 
       {/* Product Grid or Clean Empty State */}
       {products.length === 0 ? (
-        <div className="rounded-2xl bg-[#F6F3FF] border border-[#E0D7FE] p-12 text-center">
-          <p className="font-serif text-2xl font-bold text-[#1D0B3B] mb-2">
+        <div className="pravahya-card p-12 text-center">
+          <p className="font-serif text-2xl font-semibold text-[#083c5c] mb-2">
             No vessels match your current selection
           </p>
-          <p className="text-sm text-[#1D0B3B]/65 mb-6">
+          <p className="text-sm text-[#083c5c]/70 mb-6">
             Try clearing your search filter or switching back to all handcrafted pieces.
           </p>
           <button
@@ -210,7 +210,7 @@ export function ProductShowcase({
               onClearSearch();
               if (onlyWishlist) onToggleWishlistFilter();
             }}
-            className="px-6 py-2.5 rounded-full bg-[#1D0B3B] text-white text-xs font-semibold hover:bg-[#3B1785] transition-colors cursor-pointer"
+            className="px-6 py-2.5 pravahya-btn-primary text-xs font-medium cursor-pointer"
           >
             Reset Filters
           </button>
@@ -234,7 +234,7 @@ export function ProductShowcase({
 
             return (
               <RevealOnScroll key={product.id} delayMs={(index % 3) * 50}>
-                <article className="group flex flex-col h-full rounded-2xl bg-[#F6F3FF] border border-[#E0D7FE] p-4 transition-all duration-300 hover:border-[#9277FF] hover:shadow-[0_14px_32px_-16px_rgba(29,11,59,0.2)]">
+                <article className="group flex flex-col h-full pravahya-card p-4 transition-transform duration-300 hover:-translate-y-0.5">
                   {/* Image Container */}
                   <div className="relative aspect-[4/3] rounded-xl overflow-hidden bg-white">
                     <button

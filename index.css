@@ -1,31 +1,68 @@
 @import "tailwindcss";
 
 @theme {
-  --font-serif: "Playfair Display", Georgia, serif;
-  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-serif: "Bricolage Grotesque", "Playfair Display", Georgia, sans-serif;
+  --font-sans: "Poppins", "DM Sans", system-ui, -apple-system, sans-serif;
   --font-script: "Dancing Script", cursive;
   --font-crest: "Cinzel", "Playfair Display", Georgia, serif;
-  --color-plum-ink: #1D0B3B;
-  --color-royal-violet: #3B1785;
-  --color-lavender-accent: #9277FF;
-  --color-lavender-tint: #F6F3FF;
-  --color-lavender-border: #E0D7FE;
+  --color-plum-ink: #083c5c;
+  --color-royal-violet: #e1523c;
+  --color-lavender-accent: #e1523c;
+  --color-lavender-tint: #fbf6de;
+  --color-lavender-border: rgba(8, 60, 92, 0.14);
   --color-mint-badge: #DCFCE7;
-  --color-terracotta: #B85D3B;
+  --color-terracotta: #bc5631;
+  --color-pravahya-cream: #fbf6de;
+  --color-pravahya-coral: #e1523c;
+  --color-pravahya-berry: #ee457d;
+  --color-pravahya-navy: #083c5c;
+  --color-pravahya-shadow: #103948;
 }
 
 @layer base {
   html {
     font-family: var(--font-sans);
-    background-color: #FFFFFF;
-    color: #1D0B3B;
+    background-color: #fbf6de;
+    color: #083c5c;
     scroll-behavior: smooth;
   }
 
   h1, h2, h3, h4, .font-editorial {
     font-family: var(--font-serif);
-    letter-spacing: -0.015em;
+    letter-spacing: 0.015em;
   }
+}
+
+.pravahya-card {
+  background-color: #ffffff;
+  border-radius: 6px;
+  box-shadow: 4px 4px 5px 0px rgba(16, 57, 72, 0.15);
+}
+
+.pravahya-btn-primary {
+  background-color: #e1523c;
+  color: #fcfcfc;
+  border-radius: 33px;
+  box-shadow: 4px 4px 5px 0px rgba(16, 57, 72, 0.15);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.pravahya-btn-primary:hover {
+  background-color: #c94430;
+  transform: translateY(-1px);
+}
+
+.pravahya-btn-outline {
+  background-color: #ffffff;
+  color: #e1523c;
+  border-radius: 33px;
+  box-shadow: 0 0 0 1.3px #e1523c inset;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.pravahya-btn-outline:hover:not(:disabled) {
+  background-color: #e1523c;
+  color: #fcfcfc;
 }
 
 .font-script {
