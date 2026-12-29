@@ -892,12 +892,21 @@ export function InventoryTab() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="space-y-2">
                     <p className="text-xs font-semibold text-[#1D0B3B]">Primary Image</p>
-                    <div className="aspect-[4/3] rounded-xl overflow-hidden bg-white border border-[#E0D7FE]">
+                    <div className="relative aspect-[4/3] rounded-xl overflow-hidden bg-white border border-[#E0D7FE]">
                       <SafeImage
                         src={editor.primaryImage}
                         alt="Primary preview"
                         className="w-full h-full object-cover"
                       />
+                      <button
+                        type="button"
+                        onClick={() => openCropExisting('primary')}
+                        title="Edit crop"
+                        aria-label="Edit crop for primary image"
+                        className="absolute top-2 right-2 w-8 h-8 rounded-full bg-white/95 backdrop-blur-sm border border-[#C6B8FF] text-[#3B1785] shadow-md flex items-center justify-center hover:bg-[#3B1785] hover:text-white transition-colors cursor-pointer"
+                      >
+                        <Crop className="w-4 h-4" />
+                      </button>
                     </div>
                     <div className="flex flex-wrap items-center gap-2">
                       <label className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white border border-[#C6B8FF] text-xs font-semibold text-[#1D0B3B] hover:border-[#3B1785] cursor-pointer">
@@ -933,12 +942,21 @@ export function InventoryTab() {
                     <p className="text-xs font-semibold text-[#1D0B3B]">
                       Secondary / Hover Image
                     </p>
-                    <div className="aspect-[4/3] rounded-xl overflow-hidden bg-white border border-[#E0D7FE]">
+                    <div className="relative aspect-[4/3] rounded-xl overflow-hidden bg-white border border-[#E0D7FE]">
                       <SafeImage
                         src={editor.secondaryImage}
                         alt="Secondary preview"
                         className="w-full h-full object-cover"
                       />
+                      <button
+                        type="button"
+                        onClick={() => openCropExisting('secondary')}
+                        title="Edit crop"
+                        aria-label="Edit crop for secondary image"
+                        className="absolute top-2 right-2 w-8 h-8 rounded-full bg-white/95 backdrop-blur-sm border border-[#C6B8FF] text-[#3B1785] shadow-md flex items-center justify-center hover:bg-[#3B1785] hover:text-white transition-colors cursor-pointer"
+                      >
+                        <Crop className="w-4 h-4" />
+                      </button>
                     </div>
                     <div className="flex flex-wrap items-center gap-2">
                       <label className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white border border-[#C6B8FF] text-xs font-semibold text-[#1D0B3B] hover:border-[#3B1785] cursor-pointer">
