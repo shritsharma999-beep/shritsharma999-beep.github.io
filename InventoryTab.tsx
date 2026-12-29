@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
 import {
   Check,
+  Crop,
   Edit3,
   Palette,
   Plus,
@@ -20,6 +21,7 @@ import {
   formatINR,
 } from '../../utils/storeLogic';
 import { SafeImage } from '../SafeImage';
+import { ImageCropModal } from './ImageCropModal';
 
 interface ProductEditorState {
   isNew: boolean;
@@ -85,6 +87,13 @@ export function InventoryTab() {
   const [searchQuery, setSearchQuery] = useState('');
   const [editor, setEditor] = useState<ProductEditorState | null>(null);
   const [uploadingTarget, setUploadingTarget] = useState<'primary' | 'secondary' | null>(null);
+  const [cropSession, setCropSession] = useState<{
+    target: 'primary' | 'secondary';
+    src: string;
+    fileName: string;
+    originalFile?: File;
+    isObjectUrl: boolean;
+  } | null>(null);
   const [uploadNotice, setUploadNotice] = useState('');
   const [formError, setFormError] = useState('');
   const [savedToast, setSavedToast] = useState('');
@@ -145,11 +154,37 @@ export function InventoryTab() {
     setEditor(toEditorState(product));
   };
 
+  const closeCropSession = () => {
+    setCropSession((prev) => {
+      if (prev?.isObjectUrl) URL.revokeObjectURL(prev.src);
+      return null;
+    });
+  };
+
   const handleImageUpload = async (
     file: File | undefined,
-    target: 'primary' | 'secondary'
+    target: 'primary' | 'secondary',
+    skipCrop = false
   ) => {
     if (!file || !editor) return;
+    if (!file.type.startsWith('image/')) {
+      setFormError('Please choose a valid image file (PNG, JPG, or WEBP).');
+      return;
+    }
+
+    if (!skipCrop) {
+      const objectUrl = URL.createObjectURL(file);
+      setFormError('');
+      setCropSession({
+        target,
+        src: objectUrl,
+        fileName: file.name,
+        originalFile: file,
+        isObjectUrl: true,
+      });
+      return;
+    }
+
     setUploadingTarget(target);
     setFormError('');
     try {
@@ -167,7 +202,7 @@ export function InventoryTab() {
       });
       setUploadNotice(
         storage === 'supabase'
-          ? 'Uploaded to Supabase Storage bucket.'
+          ? 'Uploaded cropped image to Supabase Storage bucket.'
           : 'Image preview ready (will upload to Supabase Storage once connected).'
       );
     } catch (err) {
@@ -175,6 +210,19 @@ export function InventoryTab() {
     } finally {
       setUploadingTarget(null);
     }
+  };
+
+  const openCropExisting = (target: 'primary' | 'secondary') => {
+    if (!editor) return;
+    const src = target === 'primary' ? editor.primaryImage : editor.secondaryImage;
+    if (!src) return;
+    setFormError('');
+    setCropSession({
+      target,
+      src,
+      fileName: `${editor.id || 'product'}-${target}.jpg`,
+      isObjectUrl: false,
+    });
   };
 
   const handleMrpChange = (newMrp: number) => {
@@ -851,22 +899,34 @@ export function InventoryTab() {
                         className="w-full h-full object-cover"
                       />
                     </div>
-                    <label className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white border border-[#C6B8FF] text-xs font-semibold text-[#1D0B3B] hover:border-[#3B1785] cursor-pointer">
-                      <Upload className="w-3.5 h-3.5 text-[#7B5CFA]" />
-                      <span>
-                        {uploadingTarget === 'primary'
-                          ? 'Uploading...'
-                          : 'Upload from Device'}
-                      </span>
-                      <input
-                        type="file"
-                        accept="image/*"
-                        className="sr-only"
-                        onChange={(e) =>
-                          void handleImageUpload(e.target.files?.[0], 'primary')
-                        }
-                      />
-                    </label>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <label className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white border border-[#C6B8FF] text-xs font-semibold text-[#1D0B3B] hover:border-[#3B1785] cursor-pointer">
+                        <Upload className="w-3.5 h-3.5 text-[#7B5CFA]" />
+                        <span>
+                          {uploadingTarget === 'primary'
+                            ? 'Uploading...'
+                            : 'Upload from Device'}
+                        </span>
+                        <input
+                          type="file"
+                          accept="image/*"
+                          className="sr-only"
+                          onChange={(e) => {
+                            const file = e.target.files?.[0];
+                            e.target.value = '';
+                            void handleImageUpload(file, 'primary');
+                          }}
+                        />
+                      </label>
+                      <button
+                        type="button"
+                        onClick={() => openCropExisting('primary')}
+                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#F6F3FF] border border-[#C6B8FF] text-xs font-semibold text-[#3B1785] hover:border-[#3B1785] cursor-pointer"
+                      >
+                        <Crop className="w-3.5 h-3.5" />
+                        <span>Crop</span>
+                      </button>
+                    </div>
                   </div>
 
                   <div className="space-y-2">
@@ -880,22 +940,34 @@ export function InventoryTab() {
                         className="w-full h-full object-cover"
                       />
                     </div>
-                    <label className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white border border-[#C6B8FF] text-xs font-semibold text-[#1D0B3B] hover:border-[#3B1785] cursor-pointer">
-                      <Upload className="w-3.5 h-3.5 text-[#7B5CFA]" />
-                      <span>
-                        {uploadingTarget === 'secondary'
-                          ? 'Uploading...'
-                          : 'Upload Alternate Photo'}
-                      </span>
-                      <input
-                        type="file"
-                        accept="image/*"
-                        className="sr-only"
-                        onChange={(e) =>
-                          void handleImageUpload(e.target.files?.[0], 'secondary')
-                        }
-                      />
-                    </label>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <label className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white border border-[#C6B8FF] text-xs font-semibold text-[#1D0B3B] hover:border-[#3B1785] cursor-pointer">
+                        <Upload className="w-3.5 h-3.5 text-[#7B5CFA]" />
+                        <span>
+                          {uploadingTarget === 'secondary'
+                            ? 'Uploading...'
+                            : 'Upload Alternate Photo'}
+                        </span>
+                        <input
+                          type="file"
+                          accept="image/*"
+                          className="sr-only"
+                          onChange={(e) => {
+                            const file = e.target.files?.[0];
+                            e.target.value = '';
+                            void handleImageUpload(file, 'secondary');
+                          }}
+                        />
+                      </label>
+                      <button
+                        type="button"
+                        onClick={() => openCropExisting('secondary')}
+                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#F6F3FF] border border-[#C6B8FF] text-xs font-semibold text-[#3B1785] hover:border-[#3B1785] cursor-pointer"
+                      >
+                        <Crop className="w-3.5 h-3.5" />
+                        <span>Crop</span>
+                      </button>
+                    </div>
                   </div>
                 </div>
 
@@ -925,6 +997,26 @@ export function InventoryTab() {
           </div>
         </div>,
         document.body
+      )}
+
+      {cropSession && (
+        <ImageCropModal
+          src={cropSession.src}
+          fileName={cropSession.fileName}
+          allowSkip={Boolean(cropSession.originalFile)}
+          onCancel={closeCropSession}
+          onSkip={() => {
+            const target = cropSession.target;
+            const original = cropSession.originalFile;
+            closeCropSession();
+            if (original) void handleImageUpload(original, target, true);
+          }}
+          onConfirm={(croppedFile) => {
+            const target = cropSession.target;
+            closeCropSession();
+            void handleImageUpload(croppedFile, target, true);
+          }}
+        />
       )}
     </div>
   );
