@@ -1,4 +1,4 @@
-import { ChevronRight } from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
 import type { Product } from '../data/catalog';
 import type { PageRoute } from '../utils/router';
@@ -36,20 +36,16 @@ export function BestsellersPage({
   return (
     <div className="animate-fade-slide-up">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-6">
-        <nav
-          aria-label="Breadcrumb"
-          className="flex items-center gap-2 text-xs text-[#1D0B3B]/65 mb-4"
-        >
+        <div className="mb-4">
           <button
             type="button"
             onClick={() => onNavigate({ page: 'home' })}
-            className="hover:text-[#7B5CFA] transition-colors cursor-pointer"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#F6F3FF] border border-[#C6B8FF] text-xs font-semibold text-[#1D0B3B] hover:border-[#3B1785] hover:text-[#7B5CFA] transition-colors cursor-pointer"
           >
-            Home
+            <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
+            Back to Home
           </button>
-          <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
-          <span className="font-semibold text-[#1D0B3B]">Bestsellers &amp; Gift Sets</span>
-        </nav>
+        </div>
 
         <h1 className="font-serif text-3xl sm:text-5xl font-bold text-[#1D0B3B]">
           Most-Loved Vessels &amp; <span className="text-[#9277FF]">Curated Sets</span>

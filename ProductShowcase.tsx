@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import {
+  ArrowLeft,
   ArrowUpDown,
   Check,
-  ChevronRight,
   Eye,
   Heart,
   ShoppingBag,
@@ -90,45 +90,22 @@ export function ProductShowcase({
       }`}
     >
       {showBreadcrumb && onNavigate && (
-        <nav
-          aria-label="Breadcrumb"
-          className="flex items-center gap-2 text-xs text-[#1D0B3B]/65 mb-6"
-        >
+        <div className="mb-6">
           <button
             type="button"
             onClick={() => onNavigate({ page: 'home' })}
-            className="hover:text-[#7B5CFA] transition-colors cursor-pointer"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#F6F3FF] border border-[#C6B8FF] text-xs font-semibold text-[#1D0B3B] hover:border-[#3B1785] hover:text-[#7B5CFA] transition-colors cursor-pointer"
           >
-            Home
+            <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
+            Back to Home
           </button>
-          <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
-          <button
-            type="button"
-            onClick={() => onCategoryChange('All')}
-            className={`transition-colors cursor-pointer ${
-              activeCategory === 'All'
-                ? 'font-semibold text-[#1D0B3B]'
-                : 'hover:text-[#7B5CFA]'
-            }`}
-          >
-            Shop
-          </button>
-          {activeCategory !== 'All' && (
-            <>
-              <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
-              <span className="font-semibold text-[#1D0B3B]">{activeCategory}</span>
-            </>
-          )}
-        </nav>
+        </div>
       )}
 
       {!compactHeader && (
         <RevealOnScroll>
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-7">
             <div>
-              <p className="text-xs tracking-[0.16em] uppercase font-bold text-[#7B5CFA] mb-1.5">
-                Shop Clay Vibes Tavishi
-              </p>
               {showBreadcrumb ? (
                 <h1 className="font-serif text-3xl sm:text-5xl font-bold text-[#1D0B3B] text-balance">
                   Handcrafted Vessels &amp; <span className="text-[#9277FF]">Tableware</span>

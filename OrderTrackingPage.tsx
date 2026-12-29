@@ -1,8 +1,8 @@
 import { useEffect } from 'react';
 import {
+  ArrowLeft,
   ArrowRight,
   CheckCircle2,
-  ChevronRight,
   MapPin,
   PackageCheck,
   RefreshCw,
@@ -47,21 +47,17 @@ export function OrderTrackingPage({
 
   return (
     <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 animate-fade-slide-up">
-      {/* Breadcrumb */}
-      <nav
-        aria-label="Breadcrumb"
-        className="flex items-center gap-2 text-xs text-[#1D0B3B]/65 mb-8"
-      >
+      {/* Back to Home */}
+      <div className="mb-8">
         <button
           type="button"
           onClick={() => onNavigate({ page: 'home' })}
-          className="hover:text-[#7B5CFA] transition-colors cursor-pointer"
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#F6F3FF] border border-[#C6B8FF] text-xs font-semibold text-[#1D0B3B] hover:border-[#3B1785] hover:text-[#7B5CFA] transition-colors cursor-pointer"
         >
-          Home
+          <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
+          Back to Home
         </button>
-        <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
-        <span className="font-semibold text-[#1D0B3B]">Your Orders</span>
-      </nav>
+      </div>
 
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
         <div>

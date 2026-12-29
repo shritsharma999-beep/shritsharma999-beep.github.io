@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ChevronRight, PackageCheck, ShoppingBag, Star } from 'lucide-react';
+import { ArrowLeft, PackageCheck, ShoppingBag, Star } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
 import type { Product } from '../data/catalog';
 import type { PageRoute } from '../utils/router';
@@ -44,20 +44,16 @@ export function BuildYourBoxPage({
   return (
     <section className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
       {standalone && (
-        <nav
-          aria-label="Breadcrumb"
-          className="flex items-center gap-2 text-xs text-[#1D0B3B]/65 mb-6"
-        >
+        <div className="mb-6">
           <button
             type="button"
             onClick={() => onNavigate({ page: 'home' })}
-            className="hover:text-[#7B5CFA] transition-colors cursor-pointer"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#F6F3FF] border border-[#C6B8FF] text-xs font-semibold text-[#1D0B3B] hover:border-[#3B1785] hover:text-[#7B5CFA] transition-colors cursor-pointer"
           >
-            Home
+            <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
+            Back to Home
           </button>
-          <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
-          <span className="font-medium text-[#1D0B3B]">Build Your Own Box</span>
-        </nav>
+        </div>
       )}
 
       {/* Header + Live Box Counter Bar */}
