@@ -7,25 +7,20 @@ const MARQUEE_ITEMS = [
   '100% Breakage Replacement Guarantee',
 ];
 
-interface MarqueeStripProps {
-  items?: string[];
-}
-
-export function MarqueeStrip({ items }: MarqueeStripProps) {
-  const source = items && items.length > 0 ? items : MARQUEE_ITEMS;
-  const repeated = [...source, ...source, ...source];
+export function MarqueeStrip() {
+  const repeated = [...MARQUEE_ITEMS, ...MARQUEE_ITEMS];
 
   return (
     <div
       aria-label="Atelier highlights"
-      className="bg-[#ee457d] text-[#fbf6de] py-2.5 overflow-hidden select-none"
+      className="bg-[#B85D3B] text-[#F7F4EF] py-3 overflow-hidden border-b border-[#231F1D]/15 select-none"
     >
       <div className="animate-marquee items-center gap-8 text-xs sm:text-[13px] font-medium tracking-wide">
         {repeated.map((text, idx) => (
           <span key={idx} className="inline-flex items-center gap-8 whitespace-nowrap shrink-0">
             <span>{text}</span>
-            <span aria-hidden="true" className="text-[#fbf6de]/75">
-              •
+            <span aria-hidden="true" className="text-[#F7F4EF]/60">
+              ✦
             </span>
           </span>
         ))}

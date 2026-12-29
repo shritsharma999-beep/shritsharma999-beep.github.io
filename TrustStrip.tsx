@@ -32,31 +32,27 @@ export function TrustStrip() {
   return (
     <section
       aria-label="Why choose Clay Vibes Tavishi"
-      className="bg-[#fbf6de] border-b border-[#083c5c]/10"
+      className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16 border-b border-[#E0D7FE]"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-8">
-          {TRUST_PILLARS.map((pillar, index) => {
-            const Icon = pillar.icon;
-            return (
-              <RevealOnScroll key={pillar.title} delayMs={index * 60}>
-                <div className="flex items-start gap-3 sm:gap-3.5">
-                  <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white text-[#083c5c] shadow-[2px_2px_4px_0px_rgba(16,57,72,0.12)] flex items-center justify-center shrink-0">
-                    <Icon className="w-4 h-4 sm:w-5 sm:h-5" />
-                  </div>
-                  <div>
-                    <h3 className="font-serif text-[14px] sm:text-[16px] font-medium text-[#083c5c] leading-snug">
-                      {pillar.title}
-                    </h3>
-                    <p className="mt-0.5 text-[11px] sm:text-xs text-[#083c5c]/75 leading-relaxed line-clamp-2">
-                      {pillar.description}
-                    </p>
-                  </div>
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+        {TRUST_PILLARS.map((pillar, index) => {
+          const Icon = pillar.icon;
+          return (
+            <RevealOnScroll key={pillar.title} delayMs={index * 60}>
+              <div className="flex flex-col">
+                <div className="w-10 h-10 rounded-full bg-[#F6F3FF] border border-[#E0D7FE] text-[#7B5CFA] flex items-center justify-center mb-4">
+                  <Icon className="w-5 h-5" />
                 </div>
-              </RevealOnScroll>
-            );
-          })}
-        </div>
+                <h3 className="font-serif text-xl font-bold text-[#1D0B3B]">
+                  {pillar.title}
+                </h3>
+                <p className="mt-2 text-sm text-[#1D0B3B]/70 leading-relaxed">
+                  {pillar.description}
+                </p>
+              </div>
+            </RevealOnScroll>
+          );
+        })}
       </div>
     </section>
   );

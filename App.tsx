@@ -14,13 +14,11 @@ import { CustomerAccountModal } from './components/CustomerAccountModal';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
-import { MarqueeStrip } from './components/MarqueeStrip';
 import { OrderTrackingPage } from './components/OrderTrackingPage';
 import { OurCraftPage } from './components/OurCraftPage';
 import { ProductDetailPage } from './components/ProductDetailPage';
 import { ProductShowcase } from './components/ProductShowcase';
 import { QuickViewModal } from './components/QuickViewModal';
-import { TrustStrip } from './components/TrustStrip';
 import { WishlistDrawer } from './components/WishlistDrawer';
 import { useStore } from './context/StoreContext';
 import type { Product, ProductCategory } from './data/catalog';
@@ -334,7 +332,7 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#fbf6de] text-[#083c5c] pb-24">
+    <div className="min-h-screen flex flex-col bg-white text-[#1D0B3B] pb-24">
       <Header
         searchQuery={searchQuery}
         onNavigate={navigate}
@@ -355,18 +353,7 @@ export default function App() {
               onAddToCart={(product) => handleAddToCart(product, 1, true)}
             />
 
-            <TrustStrip />
-
             <CategoryStrip onNavigate={navigate} />
-
-            <MarqueeStrip
-              items={[
-                'Handcrafted in small batches',
-                'Textured pieces for thoughtful homes',
-                '100% lead-free mineral glazes',
-                'Breakage-free pan-India shipping',
-              ]}
-            />
 
             <AllCategoriesCarousel
               onNavigate={navigate}
@@ -374,14 +361,6 @@ export default function App() {
                 handleAddToCart(product, 1, true, color)
               }
               onQuickView={(product) => setQuickViewProduct(product)}
-            />
-
-            <MarqueeStrip
-              items={[
-                "Limited pieces — once they're gone, they're gone",
-                'Wheel-thrown terracotta & stoneware',
-                'Free delivery across India',
-              ]}
             />
 
             <CategoryInventoryShowcase
@@ -426,12 +405,12 @@ export default function App() {
             />
 
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
-              <div className="rounded-[12px] bg-white shadow-[4px_4px_5px_0px_rgba(16,57,72,0.15)] p-7 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
+              <div className="rounded-2xl bg-[#F6F3FF] border border-[#E0D7FE] p-7 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
                 <div>
-                  <p className="text-xs tracking-[0.16em] uppercase font-bold text-[#e1523c]">
+                  <p className="text-xs tracking-[0.16em] uppercase font-bold text-[#7B5CFA]">
                     {homepageSettings.promoBannerSubtitle}
                   </p>
-                  <h2 className="mt-1 font-serif text-2xl sm:text-3xl font-semibold text-[#083c5c]">
+                  <h2 className="mt-1 font-serif text-2xl sm:text-3xl font-bold text-[#1D0B3B]">
                     {homepageSettings.promoBannerTitle}
                   </h2>
                 </div>
@@ -439,7 +418,7 @@ export default function App() {
                   <button
                     type="button"
                     onClick={() => navigate({ page: 'build-box' })}
-                    className="inline-flex items-center gap-2 px-6 py-3 pravahya-btn-primary text-xs font-medium cursor-pointer"
+                    className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#1D0B3B] text-white text-xs font-semibold hover:bg-[#3B1785] transition-colors cursor-pointer"
                   >
                     <span>Build Your Own Box</span>
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -447,7 +426,7 @@ export default function App() {
                   <button
                     type="button"
                     onClick={() => navigate({ page: 'care-guide' })}
-                    className="px-5 py-3 pravahya-btn-outline text-xs font-medium cursor-pointer"
+                    className="px-5 py-3 rounded-full border border-[#C6B8FF] bg-white text-xs font-semibold text-[#1D0B3B] hover:border-[#3B1785] transition-colors cursor-pointer"
                   >
                     Clay Care Guide
                   </button>

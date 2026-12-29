@@ -40,17 +40,17 @@ export function BestsellersPage({
           <button
             type="button"
             onClick={() => onNavigate({ page: 'home' })}
-            className="inline-flex items-center gap-2 px-4 py-2 pravahya-btn-outline text-xs font-medium cursor-pointer"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#F6F3FF] border border-[#C6B8FF] text-xs font-semibold text-[#1D0B3B] hover:border-[#3B1785] hover:text-[#7B5CFA] transition-colors cursor-pointer"
           >
             <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
             Back to Home
           </button>
         </div>
 
-        <h1 className="font-serif text-3xl sm:text-5xl font-semibold text-[#083c5c]">
-          Most-Loved Vessels &amp; <span className="text-[#e1523c]">Curated Sets</span>
+        <h1 className="font-serif text-3xl sm:text-5xl font-bold text-[#1D0B3B]">
+          Most-Loved Vessels &amp; <span className="text-[#9277FF]">Curated Sets</span>
         </h1>
-        <p className="mt-3 text-base text-[#083c5c]/75 max-w-2xl">
+        <p className="mt-3 text-base text-[#1D0B3B]/75 max-w-2xl">
           Collector favorites from our latest kiln opening, plus the Everyday Kitchen
           Trio bundled in a single honeycomb gift crate.
         </p>

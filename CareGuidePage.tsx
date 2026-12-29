@@ -22,7 +22,7 @@ export function CareGuidePage({ onNavigate }: CareGuidePageProps) {
         <button
           type="button"
           onClick={() => onNavigate({ page: 'home' })}
-          className="inline-flex items-center gap-2 px-4 py-2 pravahya-btn-outline text-xs font-medium cursor-pointer"
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#F6F3FF] border border-[#C6B8FF] text-xs font-semibold text-[#1D0B3B] hover:border-[#3B1785] hover:text-[#7B5CFA] transition-colors cursor-pointer"
         >
           <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
           Back to Home
